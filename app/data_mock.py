@@ -2,7 +2,7 @@ INTERVENTION_CARICATURE = [
     {
         "title": "Analiza 1: Anatomia ucha i struktura uzębienia",
         "instruction": "Najedź i kliknij 2 podświetlone strefy na portrecie, aby zbadać typowe błędy generatywne.",
-        "image_url": "/static/images/intervention/998.jpg",
+        "image_url": "/static/images/intervention/998.png",
         "hotspots": [
             {
                 "x": 16,
@@ -21,7 +21,7 @@ INTERVENTION_CARICATURE = [
     {
         "title": "Analiza 2: Spójność tła i detale garderoby",
         "instruction": "Kliknij obie zaznaczone strefy, aby sprawdzić krawędzie sylwetki i otoczenia.",
-        "image_url": "/static/images/intervention/994.jpg",
+        "image_url": "/static/images/intervention/994.png",
         "hotspots": [
             {
                 "x": 87,
@@ -40,7 +40,7 @@ INTERVENTION_CARICATURE = [
     {
         "title": "Analiza 3: Biżuteria i tzw. artefakty widmowe",
         "instruction": "Zbadaj 2 zaznaczone obszary w dolnej części twarzy i szyi.",
-        "image_url": "/static/images/intervention/993.jpg",
+        "image_url": "/static/images/intervention/993.png",
         "hotspots": [
             {
                 "x": 21,
@@ -59,7 +59,7 @@ INTERVENTION_CARICATURE = [
     {
         "title": "Analiza 4: Symetria oprawek okularów i uszu",
         "instruction": "Okulary to jedno z najtrudniejszych wyzwań dla AI. Kliknij obie zaznaczone strefy.",
-        "image_url": "/static/images/intervention/988.jpg",
+        "image_url": "/static/images/intervention/988.png",
         "hotspots": [
             {
                 "x": 15,
@@ -78,7 +78,7 @@ INTERVENTION_CARICATURE = [
     {
         "title": "Analiza 5: Parzystość ozdób i geometria szkieł",
         "instruction": "Kliknij 2 ostatnie strefy kontrolne, aby zakończyć trening detekcji.",
-        "image_url": "/static/images/intervention/983.jpg",
+        "image_url": "/static/images/intervention/983.png",
         "hotspots": [
             {
                 "x": 26,
