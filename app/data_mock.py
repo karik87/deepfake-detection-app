@@ -98,97 +98,97 @@ INTERVENTION_CARICATURE = [
 
 INTERVENTION_TEXT = [
     {
-        "title": "Moduł 1: Wymieranie kredowe i król drapieżników",
-        "instruction": "Najedź i kliknij 2 podświetlone strefy na ilustracji, aby odkryć fakty paleontologiczne.",
-        "image_url": "/static/images/intervention/dino_1.jpg",
+        "title": "Moduł 1: Spojrzenie i ekspresja mimiczna",
+        "instruction": "Najedź i kliknij 2 podświetlone strefy na portrecie, aby poznać fakty z psychologii percepcji twarzy.",
+        "image_url": "/static/images/intervention/face_int_1.jpg",
         "hotspots": [
             {
-                "x": 55,
-                "y": 34,
-                "label": "Asteroida Chicxulub (66 mln lat temu)",
-                "description": "Planetoida o średnicy około 10–15 km uderzyła w rejon dzisiejszego półwyspu Jukatan w Meksyku. Wybuch uwolnił energię miliardów bomb atomowych, wywołując globalne pożary i wieloletnią „zimę uderzeniową”, która zakończyła erę nieptasich dinozaurów."
+                "x": 39,
+                "y": 44,
+                "label": "Hipoteza kooperatywnego oka",
+                "description": "Ludzie jako jedyni naczelni posiadają wyraźnie odsłoniętą, białą twardówkę wokół tęczówki. Ewolucyjnie ułatwiało to innym osobom śledzenie kierunku naszego wzroku bez konieczności ruchu głową."
             },
             {
-                "x": 83,
-                "y": 45,
-                "label": "Tyranozaur (Tyrannosaurus rex)",
-                "description": "Jeden z największych drapieżników lądowych w dziejach Ziemi – osiągał do 13 metrów długości i ważył nawet 9 ton. Dysponował najsilniejszym naciskiem szczęk spośród znanych zwierząt lądowych, zdolnym bez trudu kruszyć kości ofiar."
+                "x": 51,
+                "y": 59,
+                "label": "Naturalna asymetria mimiki",
+                "description": "U większości ludzi lewa strona twarzy (kontrolowana głównie przez prawą półkulę mózgu) wyraża emocje nieco szybciej i intensywniej niż prawa, co nadaje wyrazowi twarzy naturalną dynamikę."
             }
         ]
     },
     {
-        "title": "Moduł 2: Gigantyczne zauropody i ich środowisko",
-        "instruction": "Kliknij obie zaznaczone strefy, aby poznać budowę i tryb życia długoszyich roślinożerców.",
-        "image_url": "/static/images/intervention/dino_2.jpg",
+        "title": "Moduł 2: Anatomia autentycznego uśmiechu",
+        "instruction": "Kliknij obie zaznaczone strefy, aby dowiedzieć się, jak mózg odczytuje emocje.",
+        "image_url": "/static/images/intervention/face_int_2.jpg",
         "hotspots": [
             {
-                "x": 35,
-                "y": 25,
-                "label": "Konstrukcja 10-metrowej szyi",
-                "description": "Szyja zauropodów takich jak brachiozaur mogła mierzyć ponad 10 metrów. Pojedyncze kręgi szyjne były ekstremalnie wydłużone i wypełnione systemem worków powietrznych, dzięki czemu cała szyja była stosunkowo lekka."
+                "x": 39,
+                "y": 30,
+                "label": "Mięsień okrężny oka (uśmiech Duchenne’a)",
+                "description": "Szczery, spontaniczny uśmiech aktywuje nie tylko mięśnie unoszące kąciki ust, ale także mięsień okrężny oka, który zwęża szparę powiekową i tworzy charakterystyczne linie wokół oczu."
             },
             {
-                "x": 70,
-                "y": 65,
-                "label": "Obalamy mit o życiu w głębokiej wodzie",
-                "description": "Dawniej sądzono, że wielotonowe zauropody musiały przebywać w jeziorach, aby woda odciążała ich kręgosłup. Późniejsze badania wykazały jednak, że ciśnienie wody na takiej głębokości uniemożliwiłoby im oddychanie – były zwierzętami w pełni lądowymi."
+                "x": 48,
+                "y": 41,
+                "label": "Szybkość rozpoznawania radości",
+                "description": "W badaniach nad percepcją twarzy radosny wyraz z odsłoniętymi zębami jest najszybciej i najtrafniej rozpoznawaną ekspresją emocjonalną we wszystkich kulturach."
             }
         ]
     },
     {
-        "title": "Moduł 3: Jak pracują paleontolodzy na wykopaliskach?",
-        "instruction": "Kliknij 2 zaznaczone miejsca na stanowisku badawczym, aby dowiedzieć się więcej o skamieniałościach.",
-        "image_url": "/static/images/intervention/dino_3.jpg",
+        "title": "Moduł 3: Przetwarzanie konfiguracji twarzy",
+        "instruction": "Kliknij 2 zaznaczone obszary na portrecie, aby poznać mechanizmy rozpoznawania osób.",
+        "image_url": "/static/images/intervention/face_int_3.jpg",
         "hotspots": [
             {
-                "x": 44,
-                "y": 52,
-                "label": "Ciągła wymiana zębów u teropodów",
-                "description": "Drapieżne dinozaury nie miały jednego kompletu zębów na całe życie. Pod każdym zużytym lub złamanym zębem w zębodole rósł już kolejny – pełna wymiana pojedynczego zęba trwała zaledwie kilka tygodni."
+                "x": 38,
+                "y": 49,
+                "label": "Unikalna budowa małżowiny usznej",
+                "description": "Układ fałdów i wgłębień ludzkiego ucha jest indywidualny dla każdego człowieka – podobnie jak linie papilarne – a tkanka chrzęstna małżowiny powoli wydłuża się przez całe dorosłe życie."
             },
             {
-                "x": 24,
-                "y": 38,
-                "label": "Siatka pomiarowa w terenie",
-                "description": "Rozpięta nad wykopem siatka sznurków pozwala naukowcom precyzyjnie skartować położenie każdego fragmentu szkieletu przed jego wydobyciem. Umożliwia to odtworzenie historii osobnika oraz warunków, w jakich powstała skamieniałość."
+                "x": 48,
+                "y": 44,
+                "label": "Holistyczne postrzeganie twarzy",
+                "description": "Zakręt wrzecionowaty w płacie skroniowym mózgu przetwarza twarz jako spójną całość (wzajemne odległości między oczami, nosem i ustami), a nie jako zbiór pojedynczych cech."
             }
         ]
     },
     {
-        "title": "Moduł 4: Wulkanizm i zmysły wielkich drapieżników",
-        "instruction": "Zbadaj 2 zaznaczone strefy w krajobrazie późnej kredy.",
-        "image_url": "/static/images/intervention/dino_4.jpg",
+        "title": "Moduł 4: Źrenice, kontakt wzrokowy i struktura skóry",
+        "instruction": "Zbadaj 2 zaznaczone strefy, aby przeczytać o reakcjach fizjologicznych twarzy.",
+        "image_url": "/static/images/intervention/face_int_4.jpg",
         "hotspots": [
-            {
-                "x": 43,
-                "y": 23,
-                "label": "Wielkie erupcje wulkaniczne (Trapy Dekanu)",
-                "description": "Pod koniec kredy, na terenie dzisiejszych Indii, przez setki tysięcy lat trwały potężne wylewy lawy. Uwolniły one do atmosfery gigantyczne ilości gazów cieplarnianych i siarki, destabilizując klimat jeszcze przed uderzeniem planetoidy."
-            },
-            {
-                "x": 67,
-                "y": 36,
-                "label": "Wyostrzony wzrok i węch tyranozaura",
-                "description": "Tomografia komputerowa czaszek tyranozaurów ujawniła niezwykle rozbudowane opuszki węchowe oraz oczy skierowane do przodu, zapewniające widzenie stereoskopowe (przestrzenne) lepsze niż u współczesnych ptaków drapieżnych."
-            }
-        ]
-    },
-    {
-        "title": "Moduł 5: Upierzone dinozaury i ekosystemy kredy",
-        "instruction": "Kliknij 2 ostatnie strefy na ilustracji, aby przejść do testu końcowego.",
-        "image_url": "/static/images/intervention/dino_5.jpg",
-        "hotspots": [
-            {
-                "x": 72,
-                "y": 80,
-                "label": "Upierzone teropody i przodkowie ptaków",
-                "description": "Odkrycia skamieniałości dowiodły, że wiele małych drapieżnych dinozaurów było pokrytych piórami, które służyły do utrzymywania ciepła oraz komunikacji. Z punktu widzenia ewolucji współczesne ptaki są bezpośrednio żyjącymi dinozaurami."
-            },
             {
                 "x": 56,
-                "y": 42,
-                "label": "Podział ról w ekosystemie",
-                "description": "W tym samym środowisku współistniały obok siebie gigantyczne zauropody żerujące w koronach drzew, ciężkie drapieżniki szczytowe oraz lekkie, zwinne teropody, zajmujące zupełnie różne nisze pokarmowe."
+                "y": 34,
+                "label": "Reakcja źrenic na wysiłek poznawczy",
+                "description": "Średnica źrenic zmienia się nie tylko pod wpływem natężenia światła, ale również w reakcji na zaangażowanie uwagi, emocje oraz stopień trudności wykonywanego zadania umysłowego."
+            },
+            {
+                "x": 59,
+                "y": 47,
+                "label": "Mapa 43 mięśni mimicznych",
+                "description": "Ludzka twarz zawiera ponad czterdzieści mięśni przyczepionych bezpośrednio do skóry właściwej, co pozwala na tworzenie tysięcy subtelnych kombinacji wyrazów twarzy."
+            }
+        ]
+    },
+    {
+        "title": "Moduł 5: Rola brwi i linii włosów w identyfikacji",
+        "instruction": "Kliknij 2 ostatnie strefy, aby zakończyć moduł i przejść do testu końcowego.",
+        "image_url": "/static/images/intervention/face_int_5.jpg",
+        "hotspots": [
+            {
+                "x": 42,
+                "y": 46,
+                "label": "Kluczowe znaczenie brwi dla rozpoznawania",
+                "description": "Klasyczne eksperymenty percepcyjne wykazały, że cyfrowe usunięcie brwi ze zdjęcia znanej osoby znacznie bardziej utrudnia jej rozpoznanie niż usunięcie samych oczu."
+            },
+            {
+                "x": 49,
+                "y": 37,
+                "label": "Kontrast czoła i linii włosów",
+                "description": "Wysoki kontrast jasności pomiędzy obszarem czoła, brwiami a oczami stanowi dla układu wzrokowego pierwszy punkt orientacyjny podczas błyskawicznej detekcji ludzkiej twarzy w polu widzenia."
             }
         ]
     }
