@@ -3,269 +3,200 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Etap 1: Test Wstępny | Badanie SWPS</title>
+    <title>Etap 1: Test wstępny | Badanie SWPS</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#00455E] text-white min-h-screen flex flex-col justify-between items-center p-4 select-none">
-
-    <header class="w-full max-w-4xl my-1 space-y-2">
-        <div class="flex justify-between items-center text-xs text-slate-300 font-bold">
-            <span id="trial-counter">Etap 1 (Test wstępny): Przygotowywanie zdjęć...</span>
+<body class="bg-[#00455E] text-white min-h-screen flex flex-col justify-between items-center p-2 md:p-3.5 select-none text-[12.5px] md:text-[13.5px]">
+    <header class="w-full max-w-5xl space-y-1">
+        <div class="flex justify-between items-center text-[11px] text-slate-300 font-bold">
+            <span id="trial-counter">Etap 1 (Test wstępny) • Próba 1 z {{ total_count }}</span>
             <span>ID: {{ session_id }}</span>
         </div>
-        <div class="w-full bg-[#002634] rounded-full h-2 overflow-hidden border border-[#00455E]">
+        <div class="w-full bg-[#002634] rounded-full h-1.5 overflow-hidden">
             <div id="progress-bar" class="bg-[#FFAE00] h-full transition-all duration-300" style="width: 5%"></div>
         </div>
     </header>
 
-    <main class="w-full max-w-4xl bg-[#003447] border-2 border-[#002634] rounded-3xl p-5 md:p-7 shadow-2xl my-auto flex flex-col items-center space-y-4">
-
-        <!-- Pasek odliczania czasu na ekspozycję zdjęcia (10 sekund) -->
-        <div class="w-full max-w-[500px] space-y-1">
-            <div class="flex justify-between text-xs font-bold text-slate-300">
-                <span>Pozostały czas ekspozycji</span>
-                <span id="timer-label" class="text-[#FFAE00]">10.0 s</span>
-            </div>
-            <div class="w-full bg-[#002634] rounded-full h-2.5 overflow-hidden border border-[#00455E]">
-                <div id="timer-bar" class="bg-emerald-400 h-full transition-none" style="width: 100%"></div>
-            </div>
+    <main class="w-full max-w-5xl bg-[#003447] border border-[#002634] rounded-2xl p-3 md:p-4 shadow-2xl my-auto flex flex-col items-center space-y-2.5">
+        <div id="loading-screen" class="py-12 text-center space-y-2">
+            <div class="w-8 h-8 border-4 border-[#FFAE00] border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <p class="text-sm font-bold text-white">Ładowanie obrazów...</p>
+            <p class="text-xs text-slate-300">Ładowanie może zająć chwilę w zależności od szybkości połączenia.</p>
         </div>
 
-        <!-- Ramka na portret -->
-        <div class="relative w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] md:w-[500px] md:h-[500px] bg-[#002634] rounded-2xl border-2 border-[#00455E] overflow-hidden flex items-center justify-center shadow-xl">
-            <div id="loading-overlay" class="absolute inset-0 bg-[#002634] flex flex-col items-center justify-center p-6 text-center space-y-2">
-                <p id="loading-text" class="text-base font-bold text-[#FFAE00]">Pobieranie portretów (0%)...</p>
-                <p class="text-xs text-slate-400">Czas zacznie być liczony dopiero po załadowaniu zdjęcia.</p>
+        <div id="stimulus-stage" class="hidden w-full flex flex-col items-center space-y-2.5">
+            <div class="w-full max-w-[700px] h-[420px] sm:h-[490px] md:h-[540px] flex items-center justify-center bg-[#002634] rounded-xl border border-[#00455E] overflow-hidden p-2">
+                <img id="stim-img" src="" alt="Bodziec testu wstępnego" class="max-h-full max-w-full w-auto h-auto object-contain rounded-lg">
+                <div id="hidden-placeholder" class="hidden w-full h-full flex items-center justify-center text-xs md:text-sm text-slate-300 font-semibold px-6 text-center">
+                    Obraz ukryty. Wybierz poziom pewności decyzji (1–5).
+                </div>
             </div>
-            <img id="stimulus-image" src="" alt="Portret do oceny" class="hidden w-full h-full object-cover">
-            <div id="timeout-overlay" class="hidden absolute inset-0 bg-[#002634]/95 flex flex-col items-center justify-center p-6 text-center space-y-2">
-                <p id="overlay-title" class="text-lg font-black text-[#FFAE00]">Czas ekspozycji upłynął</p>
-                <p id="overlay-subtitle" class="text-sm text-slate-300">Wybierz odpowiedź poniżej, aby przejść dalej.</p>
-            </div>
-        </div>
 
-        <!-- Panel decyzji -->
-        <div id="decision-panel" class="w-full max-w-xl space-y-4 opacity-40 pointer-events-none">
-            <div class="grid grid-cols-2 gap-4">
-                <button id="btn-real" onclick="selectChoice('real')"
-                    class="py-3.5 px-4 rounded-2xl bg-[#002634] hover:bg-emerald-800/60 border-2 border-[#00455E] font-black text-sm md:text-base tracking-wide transition cursor-pointer">
-                    PRAWDZIWE
+            <div class="w-full max-w-md flex items-center justify-between text-xs font-bold text-slate-300 px-1">
+                <span>Wskaż ocenę portretu:</span>
+                <span>Pozostało: <strong id="timer-label" class="text-[#FFAE00] font-mono">10.0 s</strong></span>
+            </div>
+
+            <div id="choice-panel" class="grid grid-cols-2 gap-3 w-full max-w-md">
+                <button type="button" onclick="selectChoice('real')"
+                        class="py-2.5 px-4 rounded-xl bg-[#002634] hover:bg-emerald-900/70 border border-emerald-500/50 text-emerald-200 font-extrabold text-xs md:text-sm transition cursor-pointer">
+                    Prawdziwe zdjęcie
                 </button>
-                <button id="btn-ai" onclick="selectChoice('ai')"
-                    class="py-3.5 px-4 rounded-2xl bg-[#002634] hover:bg-rose-800/60 border-2 border-[#00455E] font-black text-sm md:text-base tracking-wide transition cursor-pointer">
-                    WYGENEROWANE AI
+                <button type="button" onclick="selectChoice('ai')"
+                        class="py-2.5 px-4 rounded-xl bg-[#002634] hover:bg-amber-900/70 border border-[#FFAE00]/60 text-[#FFAE00] font-extrabold text-xs md:text-sm transition cursor-pointer">
+                    Wygenerowane AI
                 </button>
             </div>
 
-            <div id="confidence-panel" class="hidden bg-[#002634] p-4 rounded-2xl border border-[#FFAE00]/50 space-y-3">
-                <p class="text-center text-xs md:text-sm font-bold text-slate-200">
-                    Określ pewność swojej decyzji (1 = zgaduję, 5 = całkowita pewność)
-                </p>
+            <div id="confidence-panel" class="hidden w-full max-w-md space-y-1.5 text-center">
+                <p class="text-xs font-bold text-slate-200">Poziom pewności decyzji (1 – niska, 5 – bardzo wysoka):</p>
                 <div class="grid grid-cols-5 gap-2">
-                    <button onclick="submitTrial(1)" class="py-2.5 rounded-xl bg-[#003447] hover:bg-[#FFAE00] hover:text-[#00455E] font-black transition border border-[#00455E] cursor-pointer">1</button>
-                    <button onclick="submitTrial(2)" class="py-2.5 rounded-xl bg-[#003447] hover:bg-[#FFAE00] hover:text-[#00455E] font-black transition border border-[#00455E] cursor-pointer">2</button>
-                    <button onclick="submitTrial(3)" class="py-2.5 rounded-xl bg-[#003447] hover:bg-[#FFAE00] hover:text-[#00455E] font-black transition border border-[#00455E] cursor-pointer">3</button>
-                    <button onclick="submitTrial(4)" class="py-2.5 rounded-xl bg-[#003447] hover:bg-[#FFAE00] hover:text-[#00455E] font-black transition border border-[#00455E] cursor-pointer">4</button>
-                    <button onclick="submitTrial(5)" class="py-2.5 rounded-xl bg-[#003447] hover:bg-[#FFAE00] hover:text-[#00455E] font-black transition border border-[#00455E] cursor-pointer">5</button>
+                    {% for c in [1, 2, 3, 4, 5] %}
+                    <button type="button" onclick="submitTrial({{ c }})"
+                            class="py-2 rounded-xl bg-[#002634] hover:bg-[#FFAE00] hover:text-[#00455E] border border-[#00455E] font-black text-xs md:text-sm transition cursor-pointer">
+                        {{ c }}
+                    </button>
+                    {% endfor %}
                 </div>
             </div>
         </div>
     </main>
 
-    <footer class="text-xs text-slate-300 my-1">
-        Wydział Projektowania SWPS • Etap 1 z 3
+    <footer class="text-[11px] text-slate-300">
+        SWPS • Etap 1 z 3 • Ładowanie może zająć chwilę
     </footer>
 
-    <script id="stimuli-data" type="application/json">
-        {{ images_json | safe }}
-    </script>
-
+    <script id="stimuli-data" type="application/json">{{ images_json | safe }}</script>
     <script>
         history.pushState(null, "", location.href);
-        window.addEventListener("popstate", () => {
-            history.pushState(null, "", location.href);
-        });
+        window.addEventListener("popstate", () => history.pushState(null, "", location.href));
 
-        const stimuli = JSON.parse(document.getElementById("stimuli-data").textContent);
+        const stimuli = JSON.parse(document.getElementById("stimuli-data").textContent || "[]");
         const sessionId = "{{ session_id }}";
-        const COMPLETED_OFFSET = Number("{{ completed_count }}");
-        const TOTAL_COUNT = Number("{{ total_count }}");
-        const PHASE = "pretest";
-        const EXPOSURE_LIMIT_MS = 10000;
+        const completedOffset = {{ completed_count | default(0) }};
+        const totalCount = {{ total_count | default(20) }};
+        const phase = "pretest";
+        const nextUrl = `/intervention?session_id=${sessionId}`;
 
-        let currentIndex = 0;
-        let trialStartTime = 0;
-        let decisionTimeSeconds = 0;
-        let selectedChoice = null;
-        let isSubmitting = false;
-        let timerInterval = null;
+        let idx = 0;
+        let choice = null;
+        let shownAt = 0;
+        let rtSec = 0;
+        let countdownInterval = null;
+        let submitting = false;
 
+        const loadingScreen = document.getElementById("loading-screen");
+        const stimulusStage = document.getElementById("stimulus-stage");
+        const stimImg = document.getElementById("stim-img");
+        const hiddenPlaceholder = document.getElementById("hidden-placeholder");
+        const choicePanel = document.getElementById("choice-panel");
+        const confidencePanel = document.getElementById("confidence-panel");
         const trialCounter = document.getElementById("trial-counter");
         const progressBar = document.getElementById("progress-bar");
         const timerLabel = document.getElementById("timer-label");
-        const timerBar = document.getElementById("timer-bar");
-        const loadingOverlay = document.getElementById("loading-overlay");
-        const loadingText = document.getElementById("loading-text");
-        const stimulusImage = document.getElementById("stimulus-image");
-        const timeoutOverlay = document.getElementById("timeout-overlay");
-        const overlayTitle = document.getElementById("overlay-title");
-        const overlaySubtitle = document.getElementById("overlay-subtitle");
-        const decisionPanel = document.getElementById("decision-panel");
-        const confidencePanel = document.getElementById("confidence-panel");
-        const btnReal = document.getElementById("btn-real");
-        const btnAi = document.getElementById("btn-ai");
 
-        function getTrialMeta(item) {
-            const url = item.url || item.image_url;
-            const id = item.id || item.image_id || item.filename || url.split("/").pop();
-            const gt = (item.label || item.type || (url.includes("/ai/") ? "ai" : "real")).toLowerCase();
-            return { url, id, gt };
-        }
-
-        function preloadAllImages(items) {
-            if (!items || items.length === 0) return Promise.resolve();
-            let loaded = 0;
-            return Promise.all(items.map(item => new Promise(resolve => {
+        function preloadAll(list, onDone) {
+            if (!list.length) return onDone();
+            let count = 0;
+            list.forEach(item => {
                 const img = new Image();
-                const done = () => {
-                    loaded++;
-                    const pct = Math.round((loaded / items.length) * 100);
-                    loadingText.innerText = `Pobieranie portretów (${pct}%)...`;
-                    resolve();
+                img.decoding = "async";
+                img.onload = img.onerror = () => {
+                    count++;
+                    if (count >= list.length) onDone();
                 };
-                img.onload = done;
-                img.onerror = done;
-                img.src = getTrialMeta(item).url;
-            })));
+                img.src = item.url;
+            });
         }
 
-        function stopExposureTimer() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
-        }
-
-        function startExposureTimer() {
-            stopExposureTimer();
-            timerBar.style.width = "100%";
-            timerBar.className = "bg-emerald-400 h-full transition-none";
-            timerLabel.innerText = `${(EXPOSURE_LIMIT_MS / 1000).toFixed(1)} s`;
-
-            timerInterval = setInterval(() => {
-                const elapsed = performance.now() - trialStartTime;
-                const remaining = Math.max(0, EXPOSURE_LIMIT_MS - elapsed);
-                const pct = (remaining / EXPOSURE_LIMIT_MS) * 100;
-
-                timerBar.style.width = `${pct}%`;
-                timerLabel.innerText = `${(remaining / 1000).toFixed(1)} s`;
-
-                if (pct <= 30) {
-                    timerBar.className = "bg-rose-500 h-full transition-none";
-                } else if (pct <= 60) {
-                    timerBar.className = "bg-[#FFAE00] h-full transition-none";
+        function startTimer() {
+            clearInterval(countdownInterval);
+            const limitMs = 10000;
+            shownAt = performance.now();
+            countdownInterval = setInterval(() => {
+                const elapsed = performance.now() - shownAt;
+                const left = Math.max(0, (limitMs - elapsed) / 1000);
+                timerLabel.innerText = `${left.toFixed(1)} s`;
+                if (elapsed >= limitMs && choice === null) {
+                    clearInterval(countdownInterval);
+                    rtSec = 10.0;
+                    stimImg.classList.add("hidden");
+                    hiddenPlaceholder.innerText = "Czas ekspozycji (10 s) minął — wskaż swoją ocenę poniżej.";
+                    hiddenPlaceholder.classList.remove("hidden");
                 }
-
-                if (remaining <= 0) {
-                    stopExposureTimer();
-                    stimulusImage.classList.add("hidden");
-                    overlayTitle.innerText = "Czas ekspozycji upłynął";
-                    overlaySubtitle.innerText = "Wybierz odpowiedź poniżej, aby przejść dalej.";
-                    timeoutOverlay.classList.remove("hidden");
-                }
-            }, 50);
+            }, 100);
         }
 
-        function startTrial() {
-            stopExposureTimer();
-
-            if (currentIndex >= stimuli.length) {
-                window.location.replace(`/intervention?session_id=${sessionId}`);
+        function renderTrial() {
+            const item = stimuli[idx];
+            if (!item) {
+                window.location.replace(nextUrl);
                 return;
             }
+            choice = null;
+            rtSec = 0;
+            submitting = false;
 
-            isSubmitting = false;
-            selectedChoice = null;
-            decisionTimeSeconds = 0;
+            const currentGlobal = completedOffset + idx + 1;
+            trialCounter.innerText = `Etap 1 (Test wstępny) • Próba ${currentGlobal} z ${totalCount}`;
+            progressBar.style.width = `${(currentGlobal / totalCount) * 100}%`;
+            timerLabel.innerText = "10.0 s";
 
-            const globalNumber = COMPLETED_OFFSET + currentIndex + 1;
-            trialCounter.innerText = `Etap 1 (Test wstępny): Zdjęcie ${globalNumber} z ${TOTAL_COUNT}`;
-            progressBar.style.width = `${(globalNumber / TOTAL_COUNT) * 100}%`;
-
-            btnReal.disabled = false;
-            btnAi.disabled = false;
-            btnReal.className = "py-3.5 px-4 rounded-2xl bg-[#002634] hover:bg-emerald-800/60 border-2 border-[#00455E] font-black text-sm md:text-base tracking-wide transition cursor-pointer";
-            btnAi.className = "py-3.5 px-4 rounded-2xl bg-[#002634] hover:bg-rose-800/60 border-2 border-[#00455E] font-black text-sm md:text-base tracking-wide transition cursor-pointer";
+            hiddenPlaceholder.classList.add("hidden");
+            stimImg.classList.remove("hidden");
+            stimImg.src = item.url;
+            choicePanel.classList.remove("hidden");
             confidencePanel.classList.add("hidden");
-            timeoutOverlay.classList.add("hidden");
-            decisionPanel.classList.add("opacity-40", "pointer-events-none");
-
-            const meta = getTrialMeta(stimuli[currentIndex]);
-
-            stimulusImage.onload = () => {
-                loadingOverlay.classList.add("hidden");
-                stimulusImage.classList.remove("hidden");
-                decisionPanel.classList.remove("opacity-40", "pointer-events-none");
-                trialStartTime = performance.now();
-                startExposureTimer();
-            };
-            stimulusImage.src = meta.url;
+            startTimer();
         }
 
-        function selectChoice(choice) {
-            if (isSubmitting || selectedChoice) return;
-            stopExposureTimer();
-
-            decisionTimeSeconds = parseFloat(((performance.now() - trialStartTime) / 1000).toFixed(3));
-            selectedChoice = choice;
-
-            // Natychmiastowe ukrycie zdjęcia i blokada zmiany decyzji
-            stimulusImage.classList.add("hidden");
-            overlayTitle.innerText = "Decyzja zarejestrowana";
-            overlaySubtitle.innerText = "Określ teraz pewność swojego wyboru poniżej.";
-            timeoutOverlay.classList.remove("hidden");
-
-            btnReal.disabled = true;
-            btnAi.disabled = true;
-
-            if (choice === "real") {
-                btnReal.className = "py-3.5 px-4 rounded-2xl bg-emerald-700 border-2 border-emerald-400 font-black text-sm md:text-base tracking-wide cursor-not-allowed";
-                btnAi.className = "py-3.5 px-4 rounded-2xl bg-[#002634] opacity-40 border-2 border-[#00455E] font-black text-sm md:text-base tracking-wide cursor-not-allowed";
-            } else {
-                btnAi.className = "py-3.5 px-4 rounded-2xl bg-rose-700 border-2 border-rose-400 font-black text-sm md:text-base tracking-wide cursor-not-allowed";
-                btnReal.className = "py-3.5 px-4 rounded-2xl bg-[#002634] opacity-40 border-2 border-[#00455E] font-black text-sm md:text-base tracking-wide cursor-not-allowed";
+        function selectChoice(val) {
+            if (choice !== null) return;
+            clearInterval(countdownInterval);
+            if (rtSec === 0) {
+                rtSec = parseFloat(((performance.now() - shownAt) / 1000).toFixed(3));
             }
-
+            choice = val;
+            stimImg.classList.add("hidden");
+            hiddenPlaceholder.innerText = "Obraz ukryty po wyborze. Wybierz poziom pewności (1–5).";
+            hiddenPlaceholder.classList.remove("hidden");
+            choicePanel.classList.add("hidden");
             confidencePanel.classList.remove("hidden");
         }
 
-        function submitTrial(confidenceScore) {
-            if (!selectedChoice || isSubmitting) return;
-            isSubmitting = true;
-            decisionPanel.classList.add("opacity-40", "pointer-events-none");
-
-            const meta = getTrialMeta(stimuli[currentIndex]);
+        function submitTrial(conf) {
+            if (submitting || choice === null) return;
+            submitting = true;
+            const item = stimuli[idx];
+            const groundTruth = item.is_ai ? "ai" : "real";
 
             fetch("/api/submit-answer", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     session_id: sessionId,
-                    phase: PHASE,
-                    image_id: meta.id,
-                    ground_truth: meta.gt,
-                    user_choice: selectedChoice,
-                    confidence_score: confidenceScore,
-                    response_time_seconds: decisionTimeSeconds
+                    phase: phase,
+                    image_id: item.id,
+                    ground_truth: groundTruth,
+                    user_choice: choice,
+                    confidence_score: conf,
+                    response_time_seconds: rtSec
                 })
-            })
-            .finally(() => {
-                currentIndex++;
-                startTrial();
+            }).finally(() => {
+                idx++;
+                if (idx < stimuli.length) {
+                    renderTrial();
+                } else {
+                    window.location.replace(nextUrl);
+                }
             });
         }
 
-        preloadAllImages(stimuli).then(() => startTrial());
+        preloadAll(stimuli, () => {
+            loadingScreen.classList.add("hidden");
+            stimulusStage.classList.remove("hidden");
+            renderTrial();
+        });
     </script>
 </body>
 </html>

@@ -6,37 +6,39 @@
     <title>Podsumowanie | Badanie SWPS</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#00455E] text-white min-h-screen flex flex-col justify-center items-center p-4">
+<body class="bg-[#00455E] text-white min-h-screen flex flex-col justify-between items-center p-2.5 md:p-4 text-[12.5px] md:text-[13.5px] leading-snug">
+    <main class="w-full max-w-2xl bg-[#003447] border border-[#002634] rounded-2xl p-4 md:p-6 shadow-2xl my-auto space-y-3.5">
+        <div class="border-b border-[#00455E] pb-2.5">
+            <p class="text-[11px] uppercase tracking-widest text-emerald-300 font-bold">Badanie zakończone</p>
+            <h1 class="text-lg md:text-2xl font-black text-[#FFAE00]">Dziękujemy za udział w badaniu!</h1>
+        </div>
 
-    <main class="max-w-xl bg-[#003447] border-2 border-[#002634] rounded-3xl p-6 md:p-8 shadow-2xl text-center space-y-6">
-        
-        <div class="text-5xl">🎉</div>
-
-        <h1 class="text-3xl font-black text-[#FFAE00]">Dziękujemy za udział!</h1>
-        
-        <p class="text-sm text-slate-200 leading-relaxed">
-            Twoje odpowiedzi oraz anonimowe dane fiksacji wzroku zostały pomyślnie zapisane w bazie danych.
-        </p>
-
-        <div class="bg-[#002634]/70 p-4 rounded-2xl border border-[#00455E] text-left text-xs space-y-2 text-slate-100">
-            <p class="font-bold text-[#FFAE00]">Cel badania:</p>
+        <div class="space-y-2.5 text-xs md:text-sm text-slate-200 leading-relaxed">
             <p>
-                Badanie to miało na celu sprawdzić, czy wizualne przerysowanie artefaktów (karykaturyzacja) wspomaga szybsze uczenie się detekcji obrazów wygenerowanych przez sztuczną inteligencję w porównaniu z tradycyjną instrukcją tekstową.
+                Twoje odpowiedzi zostały zapisane pod identyfikatorem <strong class="text-white">{{ session_id }}</strong>.
+            </p>
+            <p>
+                Celem badania była ocena skuteczności krótkiego modułu edukacyjnego opartego na wizualnym uwydatnianiu w rozpoznawaniu portretów prawdziwych oraz wygenerowanych przez sztuczną inteligencję. W badaniu występowały dwie grupy: grupa analizująca uwydatnione cechy obrazów generowanych oraz grupa kontrolna zapoznająca się z materiałem o percepcji twarzy.
+            </p>
+            <p>
+                Możesz teraz bezpiecznie zamknąć kartę przeglądarki.
             </p>
         </div>
-
-        <div class="pt-2 text-xs text-slate-300">
-            Identyfikator Twojej sesji: <span class="font-mono font-bold text-[#FFAE00]">{{ session_id }}</span>
-        </div>
-
-        <a href="/" class="inline-block px-8 py-4 bg-[#FFAE00] hover:bg-[#e69d00] text-[#00455E] font-black text-base rounded-2xl shadow-xl transition transform active:scale-95">
-            POWRÓT DO STRONY GŁÓWNEJ
-        </a>
     </main>
 
-    <footer class="mt-6 text-xs text-slate-300">
-        Wydział Projektowania SWPS • Praca Licencjacka
+    <footer class="text-[11px] text-slate-300 mt-1">
+        Kontakt: {{ researcher_email }} • SWPS
     </footer>
 
+    <script>
+        try {
+            history.replaceState(null, "", location.href);
+            history.pushState(null, "", location.href);
+            window.addEventListener("popstate", () => {
+                history.replaceState(null, "", location.href);
+                history.pushState(null, "", location.href);
+            });
+        } catch (e) {}
+    </script>
 </body>
 </html>

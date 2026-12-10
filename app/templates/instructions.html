@@ -6,57 +6,69 @@
     <title>Instrukcja Badania | Badanie SWPS</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#00455E] text-white min-h-screen flex flex-col justify-between items-center p-4">
-
-    <header class="w-full max-w-3xl my-2 flex justify-between items-center text-xs text-slate-300 font-bold">
-        <span>Uniwersytet SWPS • Badanie Poznawcze</span>
+<body class="bg-[#00455E] text-white min-h-screen flex flex-col justify-between items-center p-2.5 md:p-4 text-[12.5px] md:text-[13.5px] leading-snug">
+    <header class="w-full max-w-3xl flex justify-between items-center text-[11px] text-slate-300 font-bold mb-1">
+        <span>Uniwersytet SWPS • Instrukcja</span>
         <span>ID: {{ session_id }}</span>
     </header>
 
-    <main class="w-full max-w-3xl bg-[#003447] border-2 border-[#002634] rounded-3xl p-6 md:p-10 shadow-2xl my-auto space-y-6">
-        <div class="space-y-2 border-b border-[#00455E] pb-4">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#FFAE00]">Instrukcja przed rozpoczęciem</span>
-            <h1 class="text-2xl md:text-3xl font-black text-white">Przebieg badania</h1>
+    <main class="w-full max-w-3xl bg-[#003447] border border-[#002634] rounded-2xl p-4 md:p-6 shadow-2xl my-auto space-y-4">
+        <div class="border-b border-[#00455E] pb-2.5">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-[#FFAE00]">Instrukcja przed rozpoczęciem</span>
+            <h1 class="text-lg md:text-2xl font-black text-white">Przebieg badania</h1>
         </div>
 
-        <p class="text-slate-200 leading-relaxed">
-            Twoim zadaniem będzie ocena serii portretów. Część z nich to <strong>autentyczne fotografie</strong> prawdziwych ludzi, a część została <strong>wygenerowana przez sztuczną inteligencję (AI)</strong>.
+        <p class="text-xs md:text-sm text-slate-200">
+            Ocenisz serię portretów: część to <strong>autentyczne fotografie</strong>, a część została <strong>wygenerowana przez AI</strong>.
         </p>
 
-        <div class="grid md:grid-cols-3 gap-4">
-            <div class="bg-[#002634] p-4 rounded-2xl border border-[#00455E] space-y-2">
-                <div class="text-[#FFAE00] font-black text-lg">Etap 1: Test wstępny</div>
-                <p class="text-sm text-slate-300">Ocenisz 20 portretów, kierując się swoją dotychczasową intuicją i spostrzegawczością.</p>
+        <div class="grid md:grid-cols-3 gap-3 text-xs">
+            <div class="bg-[#002634] p-3 rounded-xl border border-[#00455E] space-y-1">
+                <div class="text-[#FFAE00] font-black text-sm">Etap 1: Test wstępny</div>
+                <p class="text-slate-300">Ocena 20 portretów oraz poziomu pewności decyzji (1–5).</p>
             </div>
-            <div class="bg-[#002634] p-4 rounded-2xl border border-[#00455E] space-y-2">
-                <div class="text-[#FFAE00] font-black text-lg">Etap 2: Materiał</div>
-                <p class="text-sm text-slate-300">Zapoznasz się z krótkim, 5-częściowym materiałem wprowadzającym (ok. 1,5 min).</p>
+            <div class="bg-[#002634] p-3 rounded-xl border border-[#00455E] space-y-1">
+                <div class="text-[#FFAE00] font-black text-sm">Etap 2: Moduł interaktywny</div>
+                <p class="text-slate-300">5 kart — kliknij po 2 strefy na każdej, aby zobaczyć powiększony fragment i opis.</p>
             </div>
-            <div class="bg-[#002634] p-4 rounded-2xl border border-[#00455E] space-y-2">
-                <div class="text-[#FFAE00] font-black text-lg">Etap 3: Test końcowy</div>
-                <p class="text-sm text-slate-300">Ocenisz drugą serię 20 nowych portretów na tych samych zasadach.</p>
+            <div class="bg-[#002634] p-3 rounded-xl border border-[#00455E] space-y-1">
+                <div class="text-[#FFAE00] font-black text-sm">Etap 3: Test końcowy</div>
+                <p class="text-slate-300">Ocena kolejnych 20 portretów na tych samych zasadach.</p>
             </div>
         </div>
 
-        <div class="bg-[#002634]/80 p-5 rounded-2xl border border-[#FFAE00]/40 space-y-2 text-sm text-slate-200">
-            <p class="font-bold text-[#FFAE00]">Zasady oceny każdego zdjęcia:</p>
-            <ul class="list-disc list-inside space-y-1.5">
-                <li>Na obejrzenie i ocenę każdego portretu masz <strong>10 sekund</strong> (czas pokazuje pasek nad zdjęciem).</li>
-                <li>Wskaż, czy portret jest <strong>Prawdziwy</strong>, czy <strong>Wygenerowany przez AI</strong>, a następnie określ swoją <strong>pewność decyzji</strong> w skali od 1 do 5.</li>
-                <li>Jeżeli nie zdążysz kliknąć wyboru w ciągu 10 sekund, zdjęcie zniknie, a system poprosi Cię o natychmiastowe wskazanie odpowiedzi.</li>
+        <div class="bg-[#002634]/80 p-3.5 rounded-xl border border-[#FFAE00]/40 space-y-1.5 text-xs text-slate-200">
+            <p class="font-bold text-[#FFAE00]">Zasady oceny:</p>
+            <ul class="list-disc list-inside space-y-1">
+                <li>Na obejrzenie i ocenę każdego portretu masz maks. <strong>10 sekund</strong>.</li>
+                <li>Wskaż wybór (<strong>Prawdziwe zdjęcie</strong> lub <strong>Wygenerowane AI</strong>), a potem pewność (<strong>1–5</strong>).</li>
+                <li class="text-amber-200">Ładowanie obrazów może zająć chwilę w zależności od łącza.</li>
             </ul>
         </div>
 
-        <div class="pt-2 flex justify-center">
-            <a href="/pretest?session_id={{ session_id }}"
-               class="w-full max-w-md text-center py-4 bg-[#FFAE00] hover:bg-[#e69d00] text-[#00455E] font-black text-lg rounded-2xl shadow-xl transition transform active:scale-95">
-                ROZPOCZNIJ ETAP 1
-            </a>
-        </div>
+        <a href="/pretest?session_id={{ session_id }}"
+           class="block text-center w-full py-2.5 bg-[#FFAE00] hover:bg-amber-400 text-[#00455E] font-black text-sm rounded-xl shadow-lg transition">
+            ROZPOCZNIJ ETAP 1 →
+        </a>
     </main>
 
-    <footer class="text-xs text-slate-300 my-2">
-        Wydział Projektowania SWPS • Badanie Licencjackie
+    <footer class="text-[11px] text-slate-300 mt-1">
+        Kontakt: {{ researcher_email }} • SWPS
     </footer>
+
+    <script id="pretest-preload-data" type="application/json">
+        {{ pretest_preload_json | safe }}
+    </script>
+    <script>
+        history.pushState(null, "", location.href);
+        window.addEventListener("popstate", () => history.pushState(null, "", location.href));
+
+        const urls = JSON.parse(document.getElementById("pretest-preload-data").textContent || "[]");
+        urls.forEach(url => {
+            const img = new Image();
+            img.decoding = "async";
+            img.src = url;
+        });
+    </script>
 </body>
 </html>
